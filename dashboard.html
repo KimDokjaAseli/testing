@@ -3,132 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard – MomCare Postpartum</title>
+  <title>MomCare – Beranda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="app-page">
+<body>
 
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <span class="logo-icon">🌸</span>
-      <span class="logo-text">MomCare</span>
-    </div>
-    <nav class="sidebar-nav">
-      <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
-        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
-      </a>
-      <a href="kondisi.html" class="nav-item" id="nav-kondisi">
-        <span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span>
-      </a>
-      <a href="menyusui.html" class="nav-item" id="nav-menyusui">
-        <span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span>
-      </a>
-      <a href="istirahat.html" class="nav-item" id="nav-istirahat">
-        <span class="nav-icon">😴</span><span class="nav-label">Istirahat</span>
-      </a>
-      <a href="edukasi.html" class="nav-item" id="nav-edukasi">
-        <span class="nav-icon">📚</span><span class="nav-label">Edukasi</span>
-      </a>
-      <a href="reminder.html" class="nav-item" id="nav-reminder">
-        <span class="nav-icon">🔔</span><span class="nav-label">Reminder</span>
-      </a>
-      <a href="profil.html" class="nav-item" id="nav-profil">
-        <span class="nav-icon">👤</span><span class="nav-label">Profil</span>
-      </a>
-    </nav>
-    <button class="sidebar-logout" id="logoutBtn">
-      <span>🚪</span> Keluar
-    </button>
-  </aside>
-
-  <!-- Main Content -->
-  <div class="main-wrap">
-    <header class="topbar">
-      <button class="hamburger" id="hamburger">☰</button>
-      <div class="topbar-title">Dashboard</div>
-      <div class="topbar-user">
-        <span class="user-avatar">🌸</span>
-        <span id="userName">...</span>
+  <div class="phone-frame">
+    <!-- Header (Screen 1 Style) -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="greet" id="greetText">Selamat datang kembali</span>
+        <span class="title" id="greetName">Halo, Ibu 👋</span>
       </div>
+      <button class="header-icon-btn" onclick="window.location.href='reminder.html'" title="Notifikasi / Reminder">🔔</button>
     </header>
 
-    <main class="page-content" id="mainContent">
-
-      <!-- Warning Banner -->
-      <div class="warning-banner hidden" id="warningBanner">
-        <span class="warn-icon">⚠️</span>
-        <div id="warningText"></div>
+    <!-- App Content Wrapper -->
+    <div class="app-content">
+      
+      <!-- Warning Banner (Dynamic) -->
+      <div class="warning-banner hidden" id="warningBanner" style="border-radius: var(--radius-card); padding: 14px; display: flex; gap: 12px; margin-bottom: 4px;">
+        <span class="warn-icon" style="font-size: 20px;">⚠️</span>
+        <div id="warningText" style="font-size: 12px; font-weight: 700; color: var(--red-danger); line-height: 1.4;"></div>
       </div>
 
-      <!-- Greeting -->
-      <div class="greet-section">
-        <h2 class="greet-title">Halo, <span id="greetName">Bunda</span>! 💕</h2>
-        <p class="greet-sub">Hari ke-<strong id="hariNifas">–</strong> masa nifasmu. Semangat pulih ya! 🌷</p>
-      </div>
-
-      <!-- Stats Cards -->
-      <div class="stats-grid">
-        <div class="stat-card stat-pink">
-          <div class="stat-icon">🩺</div>
-          <div class="stat-body">
-            <p class="stat-label">Kondisi Hari Ini</p>
-            <p class="stat-value" id="statKondisi">–</p>
+      <!-- Hero Card: Hari Nifas (Screen 1 Style) -->
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <div class="hero-card-text">
+            <h3 id="hariNifasHeader">Hari ke- 12</h3>
+            <p>Masa Nifas</p>
           </div>
+          <div class="hero-card-illustration">🤱</div>
         </div>
-        <div class="stat-card stat-peach">
-          <div class="stat-icon">🤱</div>
-          <div class="stat-body">
-            <p class="stat-label">Sesi Menyusui</p>
-            <p class="stat-value" id="statMenyusui">0 sesi</p>
+        <div class="hero-card-bg">🌸</div>
+      </div>
+
+      <!-- Ringkasan Hari Ini Section (Screen 1 Style) -->
+      <div class="section-card">
+        <h3 class="section-title" style="margin-bottom: 12px;">Ringkasan Hari Ini</h3>
+        <div class="summary-grid">
+          
+          <!-- Kondisi Diri Row -->
+          <div class="summary-row" onclick="window.location.href='kondisi.html'" style="cursor: pointer;">
+            <div class="summary-left">
+              <span class="item-icon">🩺</span>
+              <span class="summary-label">Kondisi diri</span>
+            </div>
+            <div class="summary-value" style="display:flex; align-items:center; gap:6px;">
+              <span id="summaryKondisiVal">Baik</span>
+              <span class="summary-status-badge safe" id="summaryKondisiIcon">✔️</span>
+            </div>
           </div>
-        </div>
-        <div class="stat-card stat-lavender">
-          <div class="stat-icon">😴</div>
-          <div class="stat-body">
-            <p class="stat-label">Istirahat Hari Ini</p>
-            <p class="stat-value" id="statIstirahat">0 jam</p>
+
+          <!-- Menyusui Row -->
+          <div class="summary-row" onclick="window.location.href='menyusui.html'" style="cursor: pointer;">
+            <div class="summary-left">
+              <span class="item-icon">🤱</span>
+              <span class="summary-label">Menyusui</span>
+            </div>
+            <div class="summary-value" style="display:flex; align-items:center; gap:6px;">
+              <span id="summaryMenyusuiVal">0 kali hari ini</span>
+              <span class="item-arrow">&gt;</span>
+            </div>
           </div>
-        </div>
-        <div class="stat-card stat-mint">
-          <div class="stat-icon">📅</div>
-          <div class="stat-body">
-            <p class="stat-label">Hari Nifas</p>
-            <p class="stat-value" id="statHari">– hari</p>
+
+          <!-- Istirahat Row -->
+          <div class="summary-row" onclick="window.location.href='istirahat.html'" style="cursor: pointer;">
+            <div class="summary-left">
+              <span class="item-icon">😴</span>
+              <span class="summary-label">Istirahat</span>
+            </div>
+            <div class="summary-value" style="display:flex; align-items:center; gap:6px;">
+              <span id="summaryIstirahatVal">0 jam 0 menit</span>
+              <span class="item-arrow">&gt;</span>
+            </div>
           </div>
+
+          <!-- Tanda Bahaya Row -->
+          <div class="summary-row" onclick="window.location.href='bahaya.html'" style="cursor: pointer;">
+            <div class="summary-left">
+              <span class="item-icon">⚠️</span>
+              <span class="summary-label">Tanda bahaya</span>
+            </div>
+            <div class="summary-value" style="display:flex; align-items:center; gap:6px;">
+              <span id="summaryBahayaVal">Tidak ada</span>
+              <span class="summary-status-badge safe" id="summaryBahayaIcon">✔️</span>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <!-- Quick Actions -->
-      <h3 class="section-title">Aksi Cepat</h3>
-      <div class="quick-grid">
-        <a href="kondisi.html" class="quick-card">
-          <div class="quick-icon">💊</div>
-          <span>Catat Kondisi</span>
-        </a>
-        <a href="menyusui.html" class="quick-card">
-          <div class="quick-icon">🤱</div>
-          <span>Catat Menyusui</span>
-        </a>
-        <a href="istirahat.html" class="quick-card">
-          <div class="quick-icon">😴</div>
-          <span>Catat Istirahat</span>
-        </a>
-        <a href="edukasi.html" class="quick-card">
-          <div class="quick-icon">📚</div>
-          <span>Edukasi</span>
-        </a>
+      <!-- Advice Banner Tip (Screen 1 Bottom Style) -->
+      <div class="tip-banner">
+        <span class="tip-icon">💕</span>
+        <div class="tip-text">
+          Jangan lupa istirahat ya, Ibu! Istirahat cukup membantu proses pemulihan tubuh Anda.
+        </div>
       </div>
 
-      <!-- Kondisi Terbaru -->
-      <h3 class="section-title">Kondisi Kesehatan Terbaru</h3>
-      <div class="detail-card" id="kondisiCard">
-        <p class="empty-state">Belum ada data kondisi. <a href="kondisi.html" class="link-pink">Catat sekarang →</a></p>
-      </div>
+    </div>
 
-    </main>
+    <!-- Bottom Navigation Bar (5 Icons Style) -->
+    <nav class="bottom-nav">
+      <a href="dashboard.html" class="nav-item-btn active">
+        <span class="nav-item-icon">🏠</span>
+        <span class="nav-item-label">Beranda</span>
+      </a>
+      <a href="kondisi.html" class="nav-item-btn">
+        <span class="nav-item-icon">🩺</span>
+        <span class="nav-item-label">Kondisi</span>
+      </a>
+      <a href="menyusui.html" class="nav-item-btn">
+        <span class="nav-item-icon">🤱</span>
+        <span class="nav-item-label">Menyusui</span>
+      </a>
+      <a href="istirahat.html" class="nav-item-btn">
+        <span class="nav-item-icon">😴</span>
+        <span class="nav-item-label">Istirahat</span>
+      </a>
+      <a href="bahaya.html" class="nav-item-btn">
+        <span class="nav-item-icon">⚠️</span>
+        <span class="nav-item-label">Bahaya</span>
+      </a>
+    </nav>
   </div>
 
   <script src="js/api.js"></script>

@@ -1,58 +1,79 @@
-// ===== DASHBOARD =====
+// ===== UPGRADED DASHBOARD JS =====
 if (!api.requireAuth()) throw new Error('unauth');
-initSidebar();
-
-const badgeMap = {
-  nyeri:    { ringan:'badge-green', sedang:'badge-yellow', berat:'badge-red' },
-  perdarahan:{ normal:'badge-green', banyak:'badge-red', tidak_ada:'badge-green' },
-  luka:     { baik:'badge-green', bengkak:'badge-yellow', bernanah:'badge-red' },
-  emosional:{ baik:'badge-green', cemas:'badge-yellow', sedih:'badge-yellow', depresi:'badge-red' },
-};
-
-function getBadge(type, val) {
-  const cls = (badgeMap[type] || {})[val] || 'badge-green';
-  return `<span class="badge ${cls}">${val}</span>`;
-}
 
 async function loadDashboard() {
   const res = await api.get('/dashboard');
   if (!res.ok) return;
   const d = res.data.data;
 
-  document.getElementById('greetName').textContent = api.getUser()?.nama?.split(' ')[0] || 'Bunda';
-  document.getElementById('hariNifas').textContent = d.hari_nifas;
-  document.getElementById('statHari').textContent = `${d.hari_nifas} hari`;
-  document.getElementById('statMenyusui').textContent = `${d.jumlah_menyusui} sesi`;
-  document.getElementById('statIstirahat').textContent = formatJam(d.total_istirahat);
+  // Set greeting
+  const user = api.getUser();
+  document.getElementById('greetName').textContent = `Halo, ${user?.nama?.split(' ')[0] || 'Ibu'} 👋`;
 
-  // Kondisi status
+  // Set hari nifas
+  document.getElementById('hariNifasHeader').textContent = `Hari ke- ${d.hari_nifas || 1}`;
+
+  // Update summary values
   const k = d.kondisi_terbaru;
-  document.getElementById('statKondisi').textContent = k ? k.emosional : 'Belum dicatat';
-
-  // Warning
-  if (d.has_warning && d.warning_messages.length > 0) {
-    const banner = document.getElementById('warningBanner');
-    document.getElementById('warningText').innerHTML =
-      `<strong>Perhatian!</strong> ` + d.warning_messages.join(' | ');
-    banner.classList.remove('hidden');
+  const kondisiValEl = document.getElementById('summaryKondisiVal');
+  const kondisiIconEl = document.getElementById('summaryKondisiIcon');
+  if (k) {
+    let kondisiText = 'Baik';
+    let isWarning = k.suhu >= 38.0 || k.perdarahan === 'banyak' || k.nyeri === 'berat' || k.kondisi_luka === 'bernanah' || k.emosional === 'depresi';
+    
+    if (isWarning) {
+      kondisiText = 'Kurang';
+      kondisiIconEl.textContent = '⚠️';
+      kondisiIconEl.className = 'summary-status-badge';
+      kondisiIconEl.style.background = '#fee2e2';
+      kondisiIconEl.style.color = 'var(--red-danger)';
+    } else {
+      kondisiIconEl.textContent = '✔️';
+      kondisiIconEl.className = 'summary-status-badge safe';
+      kondisiIconEl.style.background = '#d1fae5';
+      kondisiIconEl.style.color = 'var(--green-safe)';
+    }
+    kondisiValEl.textContent = kondisiText;
+  } else {
+    kondisiValEl.textContent = 'Belum dicatat';
+    kondisiIconEl.textContent = '?';
+    kondisiIconEl.className = 'summary-status-badge';
+    kondisiIconEl.style.background = 'var(--gray-light)';
+    kondisiIconEl.style.color = 'var(--gray-medium)';
   }
 
-  // Kondisi card
-  const card = document.getElementById('kondisiCard');
-  if (k) {
-    card.innerHTML = `
-      <div class="kondisi-grid">
-        <div class="kondisi-item"><div class="kondisi-item-label">Nyeri</div><div class="kondisi-item-val">${getBadge('nyeri', k.nyeri)}</div></div>
-        <div class="kondisi-item"><div class="kondisi-item-label">Perdarahan</div><div class="kondisi-item-val">${getBadge('perdarahan', k.perdarahan)}</div></div>
-        <div class="kondisi-item"><div class="kondisi-item-label">Suhu</div><div class="kondisi-item-val">${k.suhu}°C</div></div>
-        <div class="kondisi-item"><div class="kondisi-item-label">Luka</div><div class="kondisi-item-val">${getBadge('luka', k.kondisi_luka)}</div></div>
-        <div class="kondisi-item"><div class="kondisi-item-label">Emosional</div><div class="kondisi-item-val">${getBadge('emosional', k.emosional)}</div></div>
-        <div class="kondisi-item"><div class="kondisi-item-label">Tanggal</div><div class="kondisi-item-val">${k.tanggal}</div></div>
-      </div>
-      ${k.catatan ? `<p style="margin-top:12px;font-size:13px;color:var(--gray-600)">📝 ${k.catatan}</p>` : ''}
-    `;
+  // Menyusui summary
+  document.getElementById('summaryMenyusuiVal').textContent = `${d.jumlah_menyusui || 0} kali hari ini`;
+
+  // Istirahat summary
+  document.getElementById('summaryIstirahatVal').textContent = formatJam(d.total_istirahat || 0);
+
+  // Tanda bahaya summary
+  const bahayaValEl = document.getElementById('summaryBahayaVal');
+  const bahayaIconEl = document.getElementById('summaryBahayaIcon');
+  if (d.has_warning) {
+    bahayaValEl.textContent = 'Ada peringatan!';
+    bahayaIconEl.textContent = '⚠️';
+    bahayaIconEl.className = 'summary-status-badge';
+    bahayaIconEl.style.background = '#fee2e2';
+    bahayaIconEl.style.color = 'var(--red-danger)';
+    
+    // Show warning banner
+    const banner = document.getElementById('warningBanner');
+    if (banner) {
+      document.getElementById('warningText').innerHTML = 
+        `<strong>Deteksi Gejala:</strong> ${d.warning_messages.join(', ')}. Segera konsultasikan ke Bidan/Dokter.`;
+      banner.classList.remove('hidden');
+    }
   } else {
-    card.innerHTML = `<p class="empty-state">Belum ada data kondisi. <a href="kondisi.html" class="link-pink">Catat sekarang →</a></p>`;
+    bahayaValEl.textContent = 'Tidak ada';
+    bahayaIconEl.textContent = '✔️';
+    bahayaIconEl.className = 'summary-status-badge safe';
+    bahayaIconEl.style.background = '#d1fae5';
+    bahayaIconEl.style.color = 'var(--green-safe)';
+    
+    const banner = document.getElementById('warningBanner');
+    if (banner) banner.classList.add('hidden');
   }
 }
 

@@ -3,68 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daftar – MomCare Postpartum</title>
+  <title>MomCare – Daftar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="auth-page">
+<body>
 
-  <div class="auth-bg">
-    <div class="auth-blob blob-1"></div>
-    <div class="auth-blob blob-2"></div>
-    <div class="auth-blob blob-3"></div>
-  </div>
-
-  <div class="auth-container">
-    <div class="auth-card">
-      <div class="auth-logo">
-        <div class="logo-icon">🌸</div>
-        <h1 class="logo-text">MomCare</h1>
-        <p class="logo-sub">Postpartum</p>
+  <div class="phone-frame">
+    <div class="app-content" style="justify-content: center; padding-bottom: 24px;">
+      
+      <div class="auth-illustration">🌸</div>
+      
+      <div class="auth-brand">
+        <h1>Daftar MomCare</h1>
+        <p>Mulai pemantauan masa nifas Anda</p>
       </div>
-
-      <h2 class="auth-title">Buat Akun Baru</h2>
-      <p class="auth-desc">Mulai perjalanan pemulihan pasca persalinanmu</p>
 
       <div id="alertBox" class="alert hidden"></div>
 
-      <form id="registerForm" class="auth-form">
+      <form id="registerForm">
         <div class="form-group">
           <label class="form-label">Nama Lengkap</label>
-          <div class="input-wrap">
-            <span class="input-icon">👤</span>
-            <input id="nama" type="text" class="form-input" placeholder="Nama lengkap Anda" required />
-          </div>
+          <input id="nama" type="text" class="form-input" placeholder="Nama Ibu" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Email</label>
-          <div class="input-wrap">
-            <span class="input-icon">✉️</span>
-            <input id="email" type="email" class="form-input" placeholder="email@contoh.com" required />
-          </div>
+          <label class="form-label">Alamat Email</label>
+          <input id="email" type="email" class="form-input" placeholder="ibu.sehat@email.com" required />
         </div>
         <div class="form-group">
           <label class="form-label">Password</label>
-          <div class="input-wrap">
-            <span class="input-icon">🔒</span>
-            <input id="password" type="password" class="form-input" placeholder="Minimal 6 karakter" required />
-          </div>
+          <input id="password" type="password" class="form-input" placeholder="Minimal 6 karakter" required />
         </div>
         <div class="form-group">
           <label class="form-label">Tanggal Melahirkan</label>
-          <div class="input-wrap">
-            <span class="input-icon">📅</span>
-            <input id="tanggalMelahirkan" type="date" class="form-input" required />
-          </div>
+          <input id="tanggalMelahirkan" type="date" class="form-input" required />
         </div>
-        <button type="submit" class="btn-primary btn-full" id="registerBtn">
-          <span class="btn-text">Daftar Sekarang</span>
+        
+        <button type="submit" class="btn-primary btn-full" id="registerBtn" style="margin-top: 10px;">
+          <span class="btn-text">Daftar Akun</span>
           <span class="btn-loader hidden">⏳</span>
         </button>
       </form>
 
-      <p class="auth-switch">Sudah punya akun? <a href="index.html" class="link-pink">Masuk di sini</a></p>
+      <div class="auth-btn-row">
+        <span>Sudah memiliki akun? &nbsp;</span>
+        <a href="index.html" class="link-pink">Masuk ke Akun</a>
+      </div>
+
     </div>
   </div>
 
