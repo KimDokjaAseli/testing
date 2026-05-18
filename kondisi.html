@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kondisi Kesehatan – MomCare Postpartum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-page">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🌸</span><span class="logo-text">MomCare</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="kondisi.html" class="nav-item active"><span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span></a>
+      <a href="menyusui.html" class="nav-item"><span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span></a>
+      <a href="istirahat.html" class="nav-item"><span class="nav-icon">😴</span><span class="nav-label">Istirahat</span></a>
+      <a href="edukasi.html" class="nav-item"><span class="nav-icon">📚</span><span class="nav-label">Edukasi</span></a>
+      <a href="reminder.html" class="nav-item"><span class="nav-icon">🔔</span><span class="nav-label">Reminder</span></a>
+      <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span> Keluar</button>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Kondisi Kesehatan</div>
+      <div class="topbar-user"><span class="user-avatar">🌸</span><span id="userName">...</span></div>
+    </header>
+
+    <main class="page-content">
+      <div id="alertBox" class="alert hidden"></div>
+
+      <!-- Form Input -->
+      <div class="card mb-4">
+        <h3 class="card-title">📝 Catat Kondisi Hari Ini</h3>
+        <form id="kondisiForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Tanggal</label>
+              <input type="date" id="tanggal" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Suhu Tubuh (°C)</label>
+              <input type="number" id="suhu" class="form-input" step="0.1" min="35" max="42" placeholder="36.5" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Tingkat Nyeri</label>
+              <select id="nyeri" class="form-select" required>
+                <option value="">Pilih tingkat nyeri</option>
+                <option value="ringan">😊 Ringan</option>
+                <option value="sedang">😐 Sedang</option>
+                <option value="berat">😣 Berat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kondisi Perdarahan</label>
+              <select id="perdarahan" class="form-select" required>
+                <option value="">Pilih kondisi perdarahan</option>
+                <option value="normal">🟢 Normal</option>
+                <option value="banyak">🔴 Banyak</option>
+                <option value="tidak_ada">⚪ Tidak Ada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Kondisi Luka</label>
+              <select id="kondisiLuka" class="form-select" required>
+                <option value="">Pilih kondisi luka</option>
+                <option value="baik">🟢 Baik / Kering</option>
+                <option value="bengkak">🟡 Bengkak</option>
+                <option value="bernanah">🔴 Bernanah / Infeksi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kondisi Emosional</label>
+              <select id="emosional" class="form-select" required>
+                <option value="">Pilih kondisi emosional</option>
+                <option value="baik">😊 Baik</option>
+                <option value="cemas">😟 Cemas</option>
+                <option value="sedih">😢 Sedih</option>
+                <option value="depresi">😰 Depresi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Catatan Tambahan</label>
+            <textarea id="catatan" class="form-textarea" rows="3" placeholder="Tuliskan catatan kondisi Anda..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-text">💾 Simpan Kondisi</span>
+            <span class="btn-loader hidden">⏳</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Riwayat -->
+      <div class="card">
+        <h3 class="card-title">📋 Riwayat Kondisi</h3>
+        <div id="riwayatList" class="riwayat-list">
+          <p class="empty-state">Memuat data...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/kondisi.js"></script>
+</body>
+</html>

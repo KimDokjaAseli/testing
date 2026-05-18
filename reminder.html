@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reminder – MomCare Postpartum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🌸</span><span class="logo-text">MomCare</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="kondisi.html" class="nav-item"><span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span></a>
+      <a href="menyusui.html" class="nav-item"><span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span></a>
+      <a href="istirahat.html" class="nav-item"><span class="nav-icon">😴</span><span class="nav-label">Istirahat</span></a>
+      <a href="edukasi.html" class="nav-item"><span class="nav-icon">📚</span><span class="nav-label">Edukasi</span></a>
+      <a href="reminder.html" class="nav-item active"><span class="nav-icon">🔔</span><span class="nav-label">Reminder</span></a>
+      <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span> Keluar</button>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Pengingat (Reminder)</div>
+      <div class="topbar-user"><span class="user-avatar">🌸</span><span id="userName">...</span></div>
+    </header>
+    <main class="page-content">
+      <div id="alertBox" class="alert hidden"></div>
+
+      <div class="card mb-4">
+        <h3 class="card-title">🔔 Tambah Reminder</h3>
+        <form id="reminderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Jenis Reminder</label>
+              <select id="jenisReminder" class="form-select" required>
+                <option value="">Pilih jenis reminder</option>
+                <option value="menyusui">🤱 Menyusui</option>
+                <option value="obat">💊 Minum Obat/Vitamin</option>
+                <option value="istirahat">😴 Waktu Istirahat</option>
+                <option value="kontrol">🏥 Jadwal Kontrol</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Waktu</label>
+              <input type="time" id="waktuReminder" class="form-input" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Label / Keterangan</label>
+            <input type="text" id="labelReminder" class="form-input" placeholder="Contoh: Minum vitamin D3" />
+          </div>
+          <button type="submit" class="btn-primary">🔔 Tambah Reminder</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📋 Daftar Reminder</h3>
+        <div id="reminderList" class="riwayat-list"><p class="empty-state">Memuat data...</p></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/reminder.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – MomCare Postpartum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🌸</span>
+      <span class="logo-text">MomCare</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="kondisi.html" class="nav-item" id="nav-kondisi">
+        <span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span>
+      </a>
+      <a href="menyusui.html" class="nav-item" id="nav-menyusui">
+        <span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span>
+      </a>
+      <a href="istirahat.html" class="nav-item" id="nav-istirahat">
+        <span class="nav-icon">😴</span><span class="nav-label">Istirahat</span>
+      </a>
+      <a href="edukasi.html" class="nav-item" id="nav-edukasi">
+        <span class="nav-icon">📚</span><span class="nav-label">Edukasi</span>
+      </a>
+      <a href="reminder.html" class="nav-item" id="nav-reminder">
+        <span class="nav-icon">🔔</span><span class="nav-label">Reminder</span>
+      </a>
+      <a href="profil.html" class="nav-item" id="nav-profil">
+        <span class="nav-icon">👤</span><span class="nav-label">Profil</span>
+      </a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn">
+      <span>🚪</span> Keluar
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-user">
+        <span class="user-avatar">🌸</span>
+        <span id="userName">...</span>
+      </div>
+    </header>
+
+    <main class="page-content" id="mainContent">
+
+      <!-- Warning Banner -->
+      <div class="warning-banner hidden" id="warningBanner">
+        <span class="warn-icon">⚠️</span>
+        <div id="warningText"></div>
+      </div>
+
+      <!-- Greeting -->
+      <div class="greet-section">
+        <h2 class="greet-title">Halo, <span id="greetName">Bunda</span>! 💕</h2>
+        <p class="greet-sub">Hari ke-<strong id="hariNifas">–</strong> masa nifasmu. Semangat pulih ya! 🌷</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-pink">
+          <div class="stat-icon">🩺</div>
+          <div class="stat-body">
+            <p class="stat-label">Kondisi Hari Ini</p>
+            <p class="stat-value" id="statKondisi">–</p>
+          </div>
+        </div>
+        <div class="stat-card stat-peach">
+          <div class="stat-icon">🤱</div>
+          <div class="stat-body">
+            <p class="stat-label">Sesi Menyusui</p>
+            <p class="stat-value" id="statMenyusui">0 sesi</p>
+          </div>
+        </div>
+        <div class="stat-card stat-lavender">
+          <div class="stat-icon">😴</div>
+          <div class="stat-body">
+            <p class="stat-label">Istirahat Hari Ini</p>
+            <p class="stat-value" id="statIstirahat">0 jam</p>
+          </div>
+        </div>
+        <div class="stat-card stat-mint">
+          <div class="stat-icon">📅</div>
+          <div class="stat-body">
+            <p class="stat-label">Hari Nifas</p>
+            <p class="stat-value" id="statHari">– hari</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <h3 class="section-title">Aksi Cepat</h3>
+      <div class="quick-grid">
+        <a href="kondisi.html" class="quick-card">
+          <div class="quick-icon">💊</div>
+          <span>Catat Kondisi</span>
+        </a>
+        <a href="menyusui.html" class="quick-card">
+          <div class="quick-icon">🤱</div>
+          <span>Catat Menyusui</span>
+        </a>
+        <a href="istirahat.html" class="quick-card">
+          <div class="quick-icon">😴</div>
+          <span>Catat Istirahat</span>
+        </a>
+        <a href="edukasi.html" class="quick-card">
+          <div class="quick-icon">📚</div>
+          <span>Edukasi</span>
+        </a>
+      </div>
+
+      <!-- Kondisi Terbaru -->
+      <h3 class="section-title">Kondisi Kesehatan Terbaru</h3>
+      <div class="detail-card" id="kondisiCard">
+        <p class="empty-state">Belum ada data kondisi. <a href="kondisi.html" class="link-pink">Catat sekarang →</a></p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

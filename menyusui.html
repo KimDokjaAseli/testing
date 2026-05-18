@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menyusui – MomCare Postpartum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🌸</span><span class="logo-text">MomCare</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="kondisi.html" class="nav-item"><span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span></a>
+      <a href="menyusui.html" class="nav-item active"><span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span></a>
+      <a href="istirahat.html" class="nav-item"><span class="nav-icon">😴</span><span class="nav-label">Istirahat</span></a>
+      <a href="edukasi.html" class="nav-item"><span class="nav-icon">📚</span><span class="nav-label">Edukasi</span></a>
+      <a href="reminder.html" class="nav-item"><span class="nav-icon">🔔</span><span class="nav-label">Reminder</span></a>
+      <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span> Keluar</button>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Pemantauan Menyusui</div>
+      <div class="topbar-user"><span class="user-avatar">🌸</span><span id="userName">...</span></div>
+    </header>
+    <main class="page-content">
+      <div id="alertBox" class="alert hidden"></div>
+
+      <!-- Timer Card -->
+      <div class="card timer-card mb-4">
+        <h3 class="card-title">⏱️ Timer Menyusui</h3>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <div class="sisi-selector">
+          <button class="sisi-btn active" id="sisiKiri" data-sisi="kiri">👈 Kiri</button>
+          <button class="sisi-btn" id="sisiKanan" data-sisi="kanan">Kanan 👉</button>
+          <button class="sisi-btn" id="sisiKeduanya" data-sisi="keduanya">🤱 Keduanya</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn-primary" id="btnStart">▶ Mulai</button>
+          <button class="btn-secondary" id="btnStop" disabled>⏹ Stop & Simpan</button>
+          <button class="btn-outline" id="btnReset">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Manual Input -->
+      <div class="card mb-4">
+        <h3 class="card-title">📝 Input Manual</h3>
+        <form id="menyusuiForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Sisi</label>
+              <select id="sisiManual" class="form-select" required>
+                <option value="kiri">👈 Kiri</option>
+                <option value="kanan">Kanan 👉</option>
+                <option value="keduanya">🤱 Keduanya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Durasi (menit)</label>
+              <input type="number" id="durasiManual" class="form-input" min="1" max="120" placeholder="15" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Waktu</label>
+              <input type="time" id="waktuManual" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tanggal</label>
+              <input type="date" id="tanggalManual" class="form-input" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">💾 Simpan Manual</button>
+        </form>
+      </div>
+
+      <!-- Riwayat -->
+      <div class="card">
+        <h3 class="card-title">📋 Riwayat Hari Ini</h3>
+        <div id="riwayatMenyusui" class="riwayat-list"><p class="empty-state">Memuat data...</p></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/menyusui.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Istirahat – MomCare Postpartum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🌸</span><span class="logo-text">MomCare</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="kondisi.html" class="nav-item"><span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span></a>
+      <a href="menyusui.html" class="nav-item"><span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span></a>
+      <a href="istirahat.html" class="nav-item active"><span class="nav-icon">😴</span><span class="nav-label">Istirahat</span></a>
+      <a href="edukasi.html" class="nav-item"><span class="nav-icon">📚</span><span class="nav-label">Edukasi</span></a>
+      <a href="reminder.html" class="nav-item"><span class="nav-icon">🔔</span><span class="nav-label">Reminder</span></a>
+      <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span> Keluar</button>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Pemantauan Istirahat</div>
+      <div class="topbar-user"><span class="user-avatar">🌸</span><span id="userName">...</span></div>
+    </header>
+    <main class="page-content">
+      <div id="alertBox" class="alert hidden"></div>
+
+      <!-- Total Hari Ini -->
+      <div class="stat-banner">
+        <span class="stat-banner-icon">😴</span>
+        <div>
+          <p class="stat-banner-label">Total Istirahat Hari Ini</p>
+          <p class="stat-banner-value" id="totalIstirahat">0 jam 0 menit</p>
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="card timer-card mb-4">
+        <h3 class="card-title">⏱️ Timer Istirahat</h3>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <div class="timer-controls">
+          <button class="btn-primary" id="btnStart">▶ Mulai Istirahat</button>
+          <button class="btn-secondary" id="btnStop" disabled>⏹ Stop & Simpan</button>
+          <button class="btn-outline" id="btnReset">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Manual -->
+      <div class="card mb-4">
+        <h3 class="card-title">📝 Input Manual</h3>
+        <form id="istirahatForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Durasi (menit)</label>
+              <input type="number" id="durasiManual" class="form-input" min="1" placeholder="60" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tanggal</label>
+              <input type="date" id="tanggalManual" class="form-input" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">💾 Simpan Istirahat</button>
+        </form>
+      </div>
+
+      <!-- Riwayat -->
+      <div class="card">
+        <h3 class="card-title">📋 Riwayat Hari Ini</h3>
+        <div id="riwayatIstirahat" class="riwayat-list"><p class="empty-state">Memuat data...</p></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/istirahat.js"></script>
+</body>
+</html>

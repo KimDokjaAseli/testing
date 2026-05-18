@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil – MomCare Postpartum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="app-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🌸</span><span class="logo-text">MomCare</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="kondisi.html" class="nav-item"><span class="nav-icon">💊</span><span class="nav-label">Kondisi Kesehatan</span></a>
+      <a href="menyusui.html" class="nav-item"><span class="nav-icon">🤱</span><span class="nav-label">Menyusui</span></a>
+      <a href="istirahat.html" class="nav-item"><span class="nav-icon">😴</span><span class="nav-label">Istirahat</span></a>
+      <a href="edukasi.html" class="nav-item"><span class="nav-icon">📚</span><span class="nav-label">Edukasi</span></a>
+      <a href="reminder.html" class="nav-item"><span class="nav-icon">🔔</span><span class="nav-label">Reminder</span></a>
+      <a href="profil.html" class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span> Keluar</button>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Profil & Pengaturan</div>
+      <div class="topbar-user"><span class="user-avatar">🌸</span><span id="userName">...</span></div>
+    </header>
+    <main class="page-content">
+      <div id="alertBox" class="alert hidden"></div>
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-avatar">🌸</div>
+        <div class="profile-info">
+          <h2 id="profileNama">Loading...</h2>
+          <p id="profileEmail">...</p>
+          <span class="profile-badge" id="profileHari">Hari ke-... masa nifas</span>
+        </div>
+      </div>
+
+      <!-- Edit Form -->
+      <div class="card mb-4">
+        <h3 class="card-title">✏️ Edit Profil</h3>
+        <form id="profilForm">
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" id="editNama" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tanggal Melahirkan</label>
+            <input type="date" id="editTanggal" class="form-input" required />
+          </div>
+          <button type="submit" class="btn-primary">💾 Simpan Perubahan</button>
+        </form>
+      </div>
+
+      <!-- Info Aplikasi -->
+      <div class="card mb-4">
+        <h3 class="card-title">ℹ️ Tentang Aplikasi</h3>
+        <div class="info-list">
+          <div class="info-row"><span>Nama Aplikasi</span><strong>MomCare Postpartum</strong></div>
+          <div class="info-row"><span>Versi</span><strong>1.0.0</strong></div>
+          <div class="info-row"><span>Platform</span><strong>Web (HTML/CSS/JS + Golang)</strong></div>
+          <div class="info-row"><span>Tujuan</span><strong>Pemantauan Kesehatan Ibu Nifas</strong></div>
+        </div>
+      </div>
+
+      <button class="btn-danger btn-full" id="logoutBtnMain">🚪 Keluar dari Akun</button>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/profil.js"></script>
+</body>
+</html>
