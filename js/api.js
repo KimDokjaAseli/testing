@@ -53,17 +53,14 @@ function initMockStore() {
     localStorage.setItem('momcare_reminders', JSON.stringify(defaultReminders));
   }
 
-  // Auto-login Default Patient if no session exists (requested bypass)
-  if (!localStorage.getItem('momcare_token')) {
-    const users = JSON.parse(localStorage.getItem('momcare_users'));
-    const defaultUser = users.find(u => u.role === 'user');
-    localStorage.setItem('momcare_token', 'mock_patient_jwt_token_2026');
-    localStorage.setItem('momcare_user', JSON.stringify(defaultUser));
-  }
+  // Auto-login Default Patient disabled to allow native login & register
 }
 
 // Execute Mock Data Setup
 initMockStore();
+
+const BACKEND_URL = 'http://localhost:8080/api';
+let API_MODE = localStorage.getItem('momcare_api_mode') || 'real';
 
 const api = {
   getToken() { return localStorage.getItem('momcare_token'); },
@@ -77,15 +74,68 @@ const api = {
     localStorage.removeItem('momcare_user');
   },
   requireAuth() {
-    // Standalone native bypass: always returns true and logs in default if not set
+    // If no token exists, redirect to login page (index.html)
     if (!this.getToken()) {
-      initMockStore();
+      const path = window.location.pathname;
+      if (!path.endsWith('index.html') && !path.endsWith('register.html') && path !== '/' && path !== '') {
+        window.location.href = 'index.html';
+        return false;
+      }
     }
     return true;
   },
 
-  // Simulated Mock HTTP fetch
+  // Dual-Engine HTTP Request (Real Go backend via native Fetch API with Offline Mock Fallback)
   async request(method, path, body = null) {
+    if (API_MODE === 'real') {
+      try {
+        const headers = {
+          'Content-Type': 'application/json'
+        };
+        const token = this.getToken();
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+
+        const fetchOptions = {
+          method: method,
+          headers: headers
+        };
+        if (body && (method === 'POST' || method === 'PUT' || method === 'PATCH')) {
+          fetchOptions.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(`${BACKEND_URL}${path}`, fetchOptions);
+        
+        // Handle unauthorized token expiration
+        if (response.status === 401 && path !== '/auth/login') {
+          this.clearAuth();
+          const p = window.location.pathname;
+          if (!p.endsWith('index.html') && !p.endsWith('register.html')) {
+            window.location.href = 'index.html';
+          }
+          return { ok: false, status: 401, data: { success: false, message: 'Sesi habis, silakan login kembali' } };
+        }
+
+        let responseData = null;
+        try {
+          responseData = await response.json();
+        } catch (e) {
+          // not JSON
+        }
+
+        return {
+          ok: response.ok,
+          status: response.status,
+          data: responseData || { success: response.ok, message: response.statusText }
+        };
+      } catch (error) {
+        console.warn(`[MomCare] Gagal menghubungi Go backend di ${BACKEND_URL}. Menggunakan fallback OFFLINE (Mock localStorage).`, error);
+        // Fallback to local storage mock by letting the execution proceed below
+      }
+    }
+
+    // ----- OFFLINE MOCK MODE (FALLBACK) -----
     const currentUser = this.getUser() || { id_user: 1 };
     const uid = currentUser.id_user;
 
